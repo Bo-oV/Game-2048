@@ -51,8 +51,8 @@ function updateBoard(board) {
         tilesMap[key].textContent = value;
         tilesMap[key].className = `tile tile--${value}`;
 
-        tilesMap[key].style.transform =
-          `translate(${x * 90}px, ${y * 90}px) scale(1)`;
+        tilesMap[key].style.transform
+          = `translate(${x * 90}px, ${y * 90}px) scale(1)`;
         newTilesMap[key] = tilesMap[key];
       } else {
         const tile = document.createElement('div');

@@ -171,6 +171,17 @@ class Game {
     return this.board.map((row) => [...row]);
   }
 
+  start() {
+    this.score = 0;
+    this.board = Array.from({ length: 4 }, () => Array(4).fill(0));
+    this.status = 'playing';
+    this.addRandomTile();
+  }
+
+  getStatus() {
+    return this.status;
+  }
+
   /**
    * Returns the current game status.
    *
@@ -218,7 +229,9 @@ class Game {
     for (let i = 0; i < 4; i++) {
       for (let j = 0; j < 4; j++) {
         if (this.board[i][j] === 0) {
-          masEmpty.push({ i, j });
+          masEmpty.push({
+            i, j,
+          });
         }
       }
     }
